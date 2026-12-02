@@ -501,10 +501,11 @@
                 mainContent.classList.add('visible');
                 musicToggle.classList.add('visible');
                 document.body.style.overflow = 'auto';
-                if (window.location.hash === '#album' || window.location.hash === '#album-admin') { setTimeout(() => document.getElementById('album').scrollIntoView({ behavior: 'smooth' }), 250); } else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                if (window.location.hash === '#album' || window.location.hash === '#album-admin' || window.location.hash.includes('access_token=')) { setTimeout(() => document.getElementById('album').scrollIntoView({ behavior: 'smooth' }), 250); } else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
             }, 800);
         });
         document.body.style.overflow = 'hidden';
+        if (window.location.hash === '#album' || window.location.hash === '#album-admin' || window.location.hash.includes('access_token=')) { setTimeout(() => envelope.click(), 100); }
 
         // Timer
         function updateTimer() {
