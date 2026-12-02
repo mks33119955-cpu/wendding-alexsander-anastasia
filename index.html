@@ -651,7 +651,7 @@
             adminStatus.textContent = 'Отправляем одноразовую ссылку на почту…';
             const { error } = await client.auth.signInWithOtp({
                 email,
-                options: { emailRedirectTo: window.location.origin + window.location.pathname + '#album-admin' }
+                options: { emailRedirectTo: window.location.origin + window.location.pathname }
             });
             adminStatus.textContent = error ? 'Не удалось отправить ссылку: ' + error.message : 'Письмо отправлено. Откройте его на этом устройстве и нажмите ссылку для входа. Проверьте папку «Спам», если письма нет.';
             button.disabled = false;
